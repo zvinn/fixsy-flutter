@@ -60,10 +60,29 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
     setState(() => _isLoading = true);
     
     try {
-      // Use provided locations or defaults
+      // If client location not explicitly provided, attempt to fetch current device position
+      if (widget.clientLocation == null) {
+        try {
+          final permission = await Geolocator.checkPermission();
+          if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
+            final pos = await Geolocator.getCurrentPosition(
+              desiredAccuracy: LocationAccuracy.medium,
+              timeLimit: const Duration(seconds: 3),
+            );
+            _clientLocation = LatLng(pos.latitude, pos.longitude);
+          } else {
+            _clientLocation = _defaultLocation;
+          }
+        } catch (_) {
+          _clientLocation = _defaultLocation;
+        }
+      } else {
+        _clientLocation = widget.clientLocation;
+      }
+
+      // Use provided technician location or realistic nearby offset from client
       _techLocation = widget.technicianLocation ?? 
-          LatLng(_defaultLocation.latitude + 0.012, _defaultLocation.longitude + 0.012);
-      _clientLocation = widget.clientLocation ?? _defaultLocation;
+          LatLng(_clientLocation!.latitude + 0.012, _clientLocation!.longitude + 0.012);
       
       _updateMarkers();
       _calculateRoute();
