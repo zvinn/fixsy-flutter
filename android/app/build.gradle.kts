@@ -27,6 +27,14 @@ android {
         versionName = flutter.versionName
     }
 
+    lint {
+        // Release lint itself crashes under AGP 9.3.1 on JDK 17
+        // (lintVitalAnalyzeRelease: NoSuchMethodError List.removeLast
+        // in JavaDocParser) — flutter analyze already covers static
+        // analysis in CI, so skip the release lint task.
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
