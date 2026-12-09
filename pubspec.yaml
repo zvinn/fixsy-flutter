@@ -70,8 +70,6 @@ dependencies:
   cached_network_image: ^3.4.1
   
   # Maps (for technician location)
-  flutter_map: ^8.2.2
-  latlong2: ^0.9.1
   
   # Charts & Analytics
   fl_chart: ^1.1.1
