@@ -4,7 +4,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../providers/auth_provider.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/error/exceptions.dart';
@@ -574,7 +574,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                   ),
-                                  icon: const Icon(LucideIcons.chrome, size: 20, color: Colors.red),
+                                  icon: const Icon(LucideIcons.globe, size: 20, color: Colors.red),
                                   label: Text('Google', style: GoogleFonts.inter(color: Colors.black87, fontWeight: FontWeight.w600)),
                                 ),
                               ),
